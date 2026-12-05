@@ -737,7 +737,7 @@ body.hide-layers .leaflet-control-layers{display:none}
 </div>
 <p class="sub">पिवळे गट नंबर = scan PDF मधून; नारंगी = तपासायचे. गट नंबर zoom 16+ वर दिसतात. नकाशावर click केल्यास lat/long आणि गट 191 पासूनचे अंतर दिसते.</p>
 <p class="sub">स्रोत: Bhuvan/NRSC LULC व MapmyIndia रस्ते (Bhuvan WMS), MoEFCC ESA draft (27.07.2026), Mahabhumi official DXF (Arjunwadi, Watangi, Bonjurdi), Bhunakasha + मूळ scan (Malagewadi), OpenStreetMap (रस्ते, वीज लाईन, नदी), Esri World Imagery. हा नकाशा माहितीसाठी आहे, मोजणी दर्जाचा नाही.</p>
-<h2>Contours व Toposheet</h2><p style="font-size:13px">5 m contours: Copernicus DEM GLO-30 (30 m) वरून काढले – <b>अंदाजे</b> (उंची अचूकता साधारण ±4 m; झाडे/घरे यांची उंची मिसळू शकते). Mojani/layout साठी total station / DGPS survey वापरा.<br>गट 191 मध्यबिंदू उंची ≈ 785 m (MSL अंदाज).<br>Survey of India toposheet: <b>47 L/8</b> (1:50,000; 16°00′–16°15′N, 74°15′–74°30′E). अभ्यास क्षेत्राचा 74°15′ पश्चिमेकडचा भाग <b>47 L/4</b> मध्ये.</p></aside>
+<h2>Contours व Toposheet</h2><p style="font-size:13px">5 m contours: Copernicus DEM GLO-30 (30 m) वरून काढले – <b>अंदाजे</b> (उंची अचूकता साधारण ±4 m; झाडे/घरे यांची उंची मिसळू शकते). Mojani/layout साठी total station / DGPS survey वापरा.<br>गट 191 मध्यबिंदू उंची ≈ 785 m (MSL अंदाज).<br><b>Survey of India toposheet (1:50,000):</b><br>गट 191 → जुना नंबर <b>47 L/8</b> = नवीन Open Series <b>E43L8</b><br>47 = 4°×4° (16–20°N, 72–76°E) · L = 1°×1° (16–17°N, 74–75°E) · 8 = 15′×15′ (16°00′–16°15′N, 74°15′–74°30′E)<br>74°15′E च्या पश्चिमेकडचा भाग: <b>47 L/4 = E43L4</b>. 16°00′N च्या दक्षिणेकडे: 48 I/5 = D43I5.</p></aside>
 <div id="map"></div><button class="tgl" id="tglL" title="डावा panel">◀ माहिती लपवा</button><button class="tgl" id="tglC" onclick="toggleContours()">Contours बंद करा</button><button class="tgl" id="tglR" title="Layers panel">Layers लपवा ▶</button></div><div id="coord">नकाशावर click करा</div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -815,7 +815,7 @@ var lg=L.control({position:'bottomright'});lg.onAdd=function(){var d=L.DomUtil.c
 lg.addTo(map);map.on('overlayadd overlayremove',function(){var c=document.querySelector('.ctleg');if(c)c.style.display=map.hasLayer(cg)?'':'none'});
 var _o=window.toggleContours;window.toggleContours=function(){_o();var c=document.querySelector('.ctleg');if(c)c.style.display=map.hasLayer(cg)?'':'none'};
 zl();
-var sheets=[['47 L/4',16.0,74.0],['47 L/8',16.0,74.25],['47 L/3',16.25,74.0],['47 L/7',16.25,74.25],['48 I/1',15.75,74.0],['48 I/5',15.75,74.25]];
+var sheets=[['47 L/4 · OSM E43L4',16.0,74.0],['47 L/8 · OSM E43L8',16.0,74.25],['47 L/3 · OSM E43L3',16.25,74.0],['47 L/7 · OSM E43L7',16.25,74.25],['48 I/1 · OSM D43I1',15.75,74.0],['48 I/5 · OSM D43I5',15.75,74.25]];
 var tg=L.layerGroup();
 sheets.forEach(function(s){var b=[[s[1],s[2]],[s[1]+0.25,s[2]+0.25]];
  tg.addLayer(L.rectangle(b,{color:'#00e5ff',weight:2.5,fill:false,dashArray:'10 6',interactive:false}));
@@ -823,7 +823,7 @@ sheets.forEach(function(s){var b=[[s[1],s[2]],[s[1]+0.25,s[2]+0.25]];
 tg.addLayer(L.marker([16.0,74.25],{icon:L.divIcon({className:'tsc',html:'16°00′N / 74°15′E'}),interactive:false}));
 tg.addTo(map);
 LC.addOverlay(cg,'Contours 5 m (Copernicus DEM 30 m) – 25 m जाड');
-LC.addOverlay(tg,'SOI toposheet हद्दी (47 L/4, 47 L/8 …)');
+LC.addOverlay(tg,'SOI toposheet हद्दी (47 L/8 = OSM E43L8 …)');
 L.marker([16.0506566,74.2724631],{icon:L.divIcon({className:'ctl',html:'गट 191 ≈ 785 m'}),interactive:false}).addTo(cg);
 })();
 
