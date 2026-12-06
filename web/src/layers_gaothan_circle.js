@@ -4,6 +4,7 @@ function dec(a){var o=[],x=0,y=0;for(var i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];
 function pip(p,r){var c=false;for(var i=0,j=r.length-1;i<r.length;j=i++){var a=r[i],b=r[j];if((a[0]>p[0])!=(b[0]>p[0])&&p[1]<(b[1]-a[1])*(p[0]-a[0])/(b[0]-a[0])+a[1])c=!c;}return c;}
 /* areas with detailed RP plan (uploaded PDFs) -> skip circles there */
 var DET=[];if(window.GUC)Object.keys(GUC.A).forEach(function(k){GUC.A[k].forEach(function(e){var r=dec(e),s=90,w=180,n=-90,ee=-180;r.forEach(function(p){s=Math.min(s,p[0]);n=Math.max(n,p[0]);w=Math.min(w,p[1]);ee=Math.max(ee,p[1]);});DET.push({r:r,b:[s,w,n,ee]});});});
+if(window.KDP)KDP.B.forEach(function(e){var r=dec(e),s=90,w=180,n=-90,ee=-180;r.forEach(function(p){s=Math.min(s,p[0]);n=Math.max(n,p[0]);w=Math.min(w,p[1]);ee=Math.max(ee,p[1]);});DET.push({r:r,b:[s,w,n,ee]});});
 function inDet(p){for(var i=0;i<DET.length;i++){var d=DET[i];if(p[0]<d.b[0]||p[0]>d.b[2]||p[1]<d.b[1]||p[1]>d.b[3])continue;if(pip(p,d.r))return true;}return false;}
 /* gaothan centres (area-weighted centroid of each RP gaothan polygon) */
 var C=[];PLU.Z.gaothan.forEach(function(pg){var r=dec(pg[0]),A=0,x=0,y=0,la0=r[0][0],k=Math.cos(la0*Math.PI/180);
