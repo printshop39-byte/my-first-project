@@ -25,6 +25,13 @@ Live: https://raw.githack.com/printshop39-byte/my-first-project/malagewadi-map/i
 6. **Layers**: `kop_build.py` (VILL मध्ये गाव जोडा) → `kop_layers.py` → `data/layers_D2.json` (HTML मध्ये `const D2=`).
 7. **Outputs**: `kop_out.py` → `output/*_UTM43N_All_Layers.dxf` + `*_GoogleEarth.kmz`.
 
+## Kolhapur Regional Plan – Proposed Land Use (PLU)
+- स्रोत: `plu-final-5-2_-18.dxf` (357 MB, 118 layers, स्वतःचे coordinates).
+- Georeference: DXF चे NH/SH/जिल्हा रस्ते OSM रस्त्यांशी (कोल्हापूर) व SH130/MDR (मालगेवाडी) जुळवले → एक global transform (scale 0.99996, rotation 0.49°); `data/plu_transform.json`. दोन भागांतील फरक < 10 m; RP नकाशा 1:50k असल्याने अचूकता ±50–200 m.
+- Layers: गावठाण, बागायत, वन, Regional Park, WWF पट्टा, command area, नगरपरिषद, MIDC, जलाशय/तलाव/नदी, Urban/Rural complex, growth centre, रस्ते, रेल्वे (प्रस्तावित), कालवे, gas pipeline, eco-sensitive/देवराई/भूस्खलन खुणा.
+- Slope layers DXF मध्ये चुकीच्या origin वर आहेत → वगळले (DEM वरून काढता येतील).
+- Pipeline: `pipeline/plu/convert*.py`, `fitroads.py`, `plu_out.py`; web: `web/src/layers_plu.js`.
+
 ## Zone / नियम (सध्या वापरलेले)
 - NH/SH: Building line 40 m, Control line 75 m (मध्यरेषेपासून) – PWD circular.
 - Yellow: गावठाणापासून 200 m (indicative), Green: उरलेले शेती क्षेत्र (indicative) – फक्त ग्रामीण गावांसाठी; महापालिका हद्दीत DP लागू.
