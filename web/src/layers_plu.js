@@ -20,7 +20,7 @@ var ZS={
  water:['जलाशय / Water bodies',{color:'#0d47a1',weight:1,fillColor:'#42a5f5',fillOpacity:.55},1],
  tanks:['तलाव (Tanks)',{color:'#0d47a1',weight:1,fillColor:'#64b5f6',fillOpacity:.55},1],
  river:['नदीपात्र (RP)',{color:'#0d47a1',weight:1,fillColor:'#1e88e5',fillOpacity:.55},1],
- yellow500:['Yellow – गावठाणापासून 500 m (लोकसंख्या ≤5000, UDCPR 5.1.1)',{color:'#f9a825',weight:1,fillColor:'#ffeb3b',fillOpacity:.38},1],
+ yellow500:['Yellow – गावठाणापासून 500 m (लोकसंख्या ≤5000, UDCPR 5.1.1)',{color:'#f9a825',weight:1,fillColor:'#ffeb3b',fillOpacity:.38},0],
  yellow1500:['Yellow – 500 ते 1500 m (लोकसंख्या >5000 गावांसाठीच)',{color:'#fbc02d',weight:1,dashArray:'5 4',fillColor:'#fff59d',fillOpacity:.3},0],
  corp2km:['महापालिका हद्दीपासून 2 km पट्टा (UDCPR 5.1.1)',{color:'#ef6c00',weight:1.2,dashArray:'6 4',fillColor:'#ffcc80',fillOpacity:.3},1],
  coun1km:['नगरपरिषद हद्दीपासून 1 km पट्टा (UDCPR 5.1.1)',{color:'#ff8f00',weight:1.2,dashArray:'6 4',fillColor:'#ffe0b2',fillOpacity:.3},1]};
