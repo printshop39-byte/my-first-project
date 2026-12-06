@@ -19,9 +19,13 @@ var ZS={
  industrial:['औद्योगिक (RP)',{color:'#4a148c',weight:1,fillColor:'#b39ddb',fillOpacity:.5},1],
  water:['जलाशय / Water bodies',{color:'#0d47a1',weight:1,fillColor:'#42a5f5',fillOpacity:.55},1],
  tanks:['तलाव (Tanks)',{color:'#0d47a1',weight:1,fillColor:'#64b5f6',fillOpacity:.55},1],
- river:['नदीपात्र (RP)',{color:'#0d47a1',weight:1,fillColor:'#1e88e5',fillOpacity:.55},1]};
-var ZP={};
-Object.keys(ZS).forEach(function(k){var z=P.Z[k];if(!z)return;var g=L.layerGroup();ZP[k]=[];
+ river:['नदीपात्र (RP)',{color:'#0d47a1',weight:1,fillColor:'#1e88e5',fillOpacity:.55},1],
+ yellow500:['Yellow – गावठाणापासून 500 m (लोकसंख्या ≤5000, UDCPR 5.1.1)',{color:'#f9a825',weight:1,fillColor:'#ffeb3b',fillOpacity:.38},1],
+ yellow1500:['Yellow – 500 ते 1500 m (लोकसंख्या >5000 गावांसाठीच)',{color:'#fbc02d',weight:1,dashArray:'5 4',fillColor:'#fff59d',fillOpacity:.3},0],
+ corp2km:['महापालिका हद्दीपासून 2 km पट्टा (UDCPR 5.1.1)',{color:'#ef6c00',weight:1.2,dashArray:'6 4',fillColor:'#ffcc80',fillOpacity:.3},1],
+ coun1km:['नगरपरिषद हद्दीपासून 1 km पट्टा (UDCPR 5.1.1)',{color:'#ff8f00',weight:1.2,dashArray:'6 4',fillColor:'#ffe0b2',fillOpacity:.3},1]};
+var ZP={};var ORDER=['yellow1500','yellow500','corp2km','coun1km','irrigated','command','regpark','wwf','forest','forest_b','wildlife','gaothan','municipal','midc_exist','midc_prop','industrial','water','tanks','river'];
+ORDER.forEach(function(k){var z=P.Z[k];if(!z||!ZS[k])return;var g=L.layerGroup();ZP[k]=[];
  z.forEach(function(pg){var rings=pg.map(dec);ZP[k].push(rings);L.polygon(rings,Object.assign({renderer:rnd},ZS[k][1])).bindTooltip('RP: '+ZS[k][0],{sticky:true}).addTo(g);});
  add(g,ZS[k][0]+' ('+(P.A[k]||0)+' km²)',ZS[k][2]);});
 var LS={nh:['राष्ट्रीय महामार्ग (RP)',{color:'#c62828',weight:4},0],sh:['राज्य मार्ग (RP)',{color:'#ef6c00',weight:3},0],dr:['जिल्हा रस्ते (RP)',{color:'#f9a825',weight:1.5},0],
